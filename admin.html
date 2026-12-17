@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاشة المعلمة</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+  :root { --bg:#F3F6F4; --panel:#fff; --ink:#14301F; --muted:#4B6856; --leaf:#2E8B57; --leaf-d:#1E6B41; --leaf-soft:#D9EFE1; --sun:#F4B82E; --sun-soft:#FCEBC0; --line:#C9E1D1; --on-leaf:#fff; --bad:#C53457; --bad-soft:#FADCE3; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0E1E15; --panel:#162A1E; --ink:#E7F4EC; --muted:#9DBAA8; --leaf:#4CC38A; --leaf-d:#2F9D6A; --leaf-soft:#1F3D2C; --sun-soft:#4A3C16; --line:#28463A; --on-leaf:#0B1A12; --bad:#FF7390; --bad-soft:#4A1E2A; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif; font-size:17px; line-height:1.55; }
+  .credit { text-align:center; color:var(--muted); font-weight:700; font-size:15px; padding:10px 12px; }
+  .wrap { max-width:980px; margin:0 auto; padding:6px 14px 30px; }
+  h1 { font-family:'Lalezar','Tajawal',sans-serif; font-weight:400; font-size:34px; margin:0 0 10px; text-align:center; color:var(--leaf-d); }
+  @media (prefers-color-scheme: dark) { h1 { color:var(--leaf); } }
+  .card { background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:16px; margin-bottom:14px; }
+  .btn { border:0; border-radius:12px; background:var(--leaf); color:var(--on-leaf); font:inherit; font-weight:800; font-size:17px; min-height:46px; padding:0 18px; cursor:pointer; }
+  .btn.alt { background:var(--panel); color:var(--ink); border:2px solid var(--leaf); }
+  .btn.red { background:var(--bad); color:#fff; }
+  .btn:disabled { opacity:.5; }
+  input, select, textarea { font:inherit; font-size:17px; border:2px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--panel); color:var(--ink); max-width:100%; }
+  .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+  .tab { flex:1 1 140px; border:2px solid var(--line); background:var(--panel); border-radius:12px; font:inherit; font-weight:800; font-size:17px; min-height:46px; color:var(--ink); cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--leaf); color:var(--on-leaf); border-color:var(--leaf); }
+  .login { max-width:360px; margin:30px auto; text-align:center; }
+  .login input { width:100%; text-align:center; font-size:28px; letter-spacing:8px; margin:10px 0 14px; }
+  .err { color:var(--bad); font-weight:800; min-height:26px; }
+  .gcard { display:grid; gap:10px; grid-template-columns:1fr; }
+  .gh { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .gh b { font-size:19px; }
+  .chip { border-radius:999px; padding:0 12px; line-height:26px; font-weight:800; font-size:14px; }
+  .chip.on { background:var(--leaf-soft); } .chip.off { background:var(--bad-soft); }
+  .fields { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-end; }
+  .fields label { display:flex; flex-direction:column; gap:4px; font-weight:700; font-size:15px; color:var(--muted); }
+  .quick { display:flex; gap:8px; }
+  .quick .btn { min-height:38px; font-size:15px; padding:0 12px; }
+  .tablewrap { overflow-x:auto; border:2px solid var(--line); border-radius:14px; background:var(--panel); }
+  table { border-collapse:collapse; width:100%; min-width:720px; }
+  th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:center; white-space:nowrap; font-size:16px; }
+  th { background:var(--leaf-soft); position:sticky; top:0; }
+  td:first-child, th:first-child { text-align:right; font-weight:800; position:sticky; right:0; background:var(--panel); }
+  th:first-child { background:var(--leaf-soft); }
+  tr.none td { color:var(--muted); background:var(--bg); }
+  tr.none td:first-child { background:var(--bg); }
+  .s { color:#B98716; letter-spacing:1px; font-size:14px; }
+  .sum { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+  .pill { background:var(--leaf-soft); border-radius:12px; padding:6px 14px; font-weight:800; }
+  .pill.warn { background:var(--sun-soft); }
+  textarea { width:100%; min-height:300px; line-height:1.8; }
+  .log { list-style:none; margin:0; padding:0; }
+  .log li { padding:6px 0; border-bottom:1px solid var(--line); font-size:15px; }
+  .toast { position:fixed; bottom:18px; right:50%; transform:translateX(50%); background:var(--ink); color:var(--bg); padding:10px 20px; border-radius:12px; font-weight:800; display:none; z-index:9; }
+  .hint { color:var(--muted); font-size:15px; margin:0 0 10px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="credit">إعداد معلمة الرياضيات : آلاء الشثري</div>
+<div class="wrap">
+  <h1>شاشة المعلمة</h1>
+
+  <div class="card login" id="login">
+    <b>أدخلي الرقم السري</b>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="الرقم السري">
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="enter" type="button">دخول</button>
+  </div>
+
+  <div id="main" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="control" aria-selected="true">فتح الألعاب</button>
+      <button class="tab" role="tab" data-t="results" aria-selected="false">النتائج</button>
+      <button class="tab" role="tab" data-t="names" aria-selected="false">الأسماء</button>
+    </div>
+    <section id="control"></section>
+    <section id="results" hidden></section>
+    <section id="names" hidden></section>
+    <div style="text-align:center;margin-top:14px"><button class="btn alt" id="out" type="button">خروج</button></div>
+  </div>
+</div>
+<div class="credit">إعداد معلمة الرياضيات : آلاء الشثري</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var AR = function (s) { return String(s).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var PIN = '', DATA = null;
+
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(function () { e.style.display = 'none'; }, 2600); }
+  function call(op, extra) { return MG.post(Object.assign({ action: 'admin', pin: PIN, op: op }, extra || {})); }
+  function fmt(ts) { try { return new Date(ts).toLocaleString('ar-SA-u-ca-gregory', { weekday: 'short', day: 'numeric', month: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+  function toLocalInput(ts) { if (!ts) return ''; var d = new Date(ts), p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function fromLocalInput(v) { if (!v) return null; var t = new Date(v).getTime(); return isNaN(t) ? null : t; }
+
+  /* ---------- الدخول ---------- */
+  function enter() {
+    if (!MG.configured) { $('#err').textContent = 'الموقع غير مربوط بعد (config.js)'; return; }
+    var pin = $('#pin').value.trim(); if (!pin) return;
+    $('#enter').disabled = true; $('#err').textContent = '';
+    MG.post({ action: 'admin', pin: pin, op: 'auth' }).then(function (r) {
+      $('#enter').disabled = false;
+      if (r && r.ok) { PIN = pin; try { sessionStorage.setItem('mg_pin', pin); } catch (e) { /* ignore */ } show(); }
+      else $('#err').textContent = 'الرقم السري غير صحيح';
+    }).catch(function () { $('#enter').disabled = false; $('#err').textContent = 'تعذّر الاتصال ، حاولي مرة أخرى'; });
+  }
+  $('#enter').onclick = enter;
+  $('#pin').addEventListener('keydown', function (e) { if (e.key === 'Enter') enter(); });
+  $('#out').onclick = function () { try { sessionStorage.removeItem('mg_pin'); } catch (e) { /* ignore */ } location.reload(); };
+
+  function show() { $('#login').hidden = true; $('#main').hidden = false; reload(); }
+  function reload() {
+    return call('getAll').then(function (r) {
+      if (!r || !r.ok) { toast('تعذّر تحميل البيانات'); return; }
+      DATA = r; drawControl(); drawResults(); drawNames();
+    }).catch(function () { toast('لا يوجد اتصال'); });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+    b.onclick = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      ['control', 'results', 'names'].forEach(function (id) { $('#' + id).hidden = id !== b.getAttribute('data-t'); });
+      if (b.getAttribute('data-t') === 'results') reload();
+    };
+  });
+
+  /* ---------- فتح الألعاب ---------- */
+  function openNow(g, now) {
+    if (g.mode === 'open') return true; if (g.mode === 'closed') return false;
+    return !!g.openAt && now >= g.openAt && (!g.closeAt || now < g.closeAt);
+  }
+  function drawControl() {
+    var now = Date.now();
+    var h = '<p class="hint">لكل لعبة اختاري : <b>حسب الموعد</b> (تُفتح وتُغلق تلقائيًا في الوقت الذي تحددينه ، وإن لم تحددي وقتًا تبقى مغلقة) ، أو <b>مفتوحة الآن</b> ، أو <b>مغلقة</b> . ثم اضغطي «حفظ» أسفل الصفحة .</p>';
+    MG.games.forEach(function (gm) {
+      var g = DATA.games[gm.n], on = openNow(g, now);
+      h += '<div class="card gcard" data-n="' + gm.n + '"><div class="gh"><b>الفصل ' + AR(gm.n) + ' : ' + gm.title + '</b>' +
+        '<span class="chip ' + (on ? 'on' : 'off') + '">' + (on ? 'مفتوحة الآن' : 'مغلقة الآن') + '</span></div>' +
+        '<div class="fields"><label>الحالة<select class="mode"><option value="auto"' + (g.mode === 'auto' ? ' selected' : '') + '>حسب الموعد</option><option value="open"' + (g.mode === 'open' ? ' selected' : '') + '>مفتوحة الآن</option><option value="closed"' + (g.mode === 'closed' ? ' selected' : '') + '>مغلقة</option></select></label>' +
+        '<label class="when">تُفتح في<input type="datetime-local" class="openAt" value="' + toLocalInput(g.openAt) + '"></label>' +
+        '<label class="when">تُغلق في (اختياري)<input type="datetime-local" class="closeAt" value="' + toLocalInput(g.closeAt) + '"></label>' +
+        '<div class="quick"><button class="btn alt q-open" type="button">افتحيها الآن</button><button class="btn alt q-close" type="button">أغلقيها</button></div></div></div>';
+    });
+    h += '<div style="text-align:center"><button class="btn" id="saveGames" type="button">حفظ</button></div>';
+    $('#control').innerHTML = h;
+    Array.prototype.forEach.call(document.querySelectorAll('#control .gcard'), function (card) {
+      var mode = card.querySelector('.mode'), whens = card.querySelectorAll('.when');
+      var sync = function () { Array.prototype.forEach.call(whens, function (w) { w.style.display = mode.value === 'auto' ? '' : 'none'; }); };
+      mode.onchange = sync; sync();
+      card.querySelector('.q-open').onclick = function () { mode.value = 'open'; sync(); };
+      card.querySelector('.q-close').onclick = function () { mode.value = 'closed'; sync(); };
+    });
+    $('#saveGames').onclick = function () {
+      var games = {};
+      Array.prototype.forEach.call(document.querySelectorAll('#control .gcard'), function (card) {
+        games[card.getAttribute('data-n')] = { mode: card.querySelector('.mode').value, openAt: fromLocalInput(card.querySelector('.openAt').value), closeAt: fromLocalInput(card.querySelector('.closeAt').value) };
+      });
+      $('#saveGames').disabled = true;
+      call('setGames', { games: games }).then(function (r) { $('#saveGames').disabled = false; if (r && r.ok) { toast('تم الحفظ'); reload(); } else toast('لم يتم الحفظ'); }).catch(function () { $('#saveGames').disabled = false; toast('لم يتم الحفظ'); });
+    };
+  }
+
+  /* ---------- النتائج ---------- */
+  function summarize() {
+    var by = {}, order = DATA.names.slice();
+    DATA.log.forEach(function (r) {
+      var s = by[r.name] || (by[r.name] = { name: r.name, last: 0, plays: 0, games: {} });
+      s.last = Math.max(s.last, r.ts || 0);
+      if (r.ev === 'نتيجة' && r.game) {
+        s.plays++;
+        var g = s.games[r.game] || (s.games[r.game] = { best: 0, stars: 0, n: 0, correct: 0, total: 0 });
+        g.n++; if (Number(r.score) >= g.best) { g.best = Number(r.score); g.correct = r.correct; g.total = r.total; } if (Number(r.stars) > g.stars) g.stars = Number(r.stars);
+      }
+      if (order.indexOf(r.name) < 0) order.push(r.name);
+    });
+    return order.map(function (n) { return by[n] || { name: n, last: 0, plays: 0, games: {} }; });
+  }
+  function stars(n) { var s = ''; for (var i = 1; i <= 3; i++) s += i <= n ? '★' : '☆'; return s; }
+  function drawResults() {
+    var rows = summarize(), entered = rows.filter(function (r) { return r.last; }).length;
+    var h = '<div class="sum"><span class="pill">دخلن : ' + AR(entered) + ' من ' + AR(rows.length) + '</span>' +
+      (rows.length - entered ? '<span class="pill warn">لم يدخلن : ' + AR(rows.length - entered) + '</span>' : '') + '</div>' +
+      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" id="refresh" type="button">تحديث</button><button class="btn alt" id="csv" type="button">تصدير إلى إكسل</button><button class="btn red" id="clear" type="button">مسح السجل</button></div>' +
+      '<div class="tablewrap"><table><thead><tr><th>الطالبة</th><th>آخر دخول</th>' + MG.games.map(function (g) { return '<th>فصل ' + AR(g.n) + '</th>'; }).join('') + '<th>المحاولات</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr class="' + (r.last ? '' : 'none') + '"><td>' + esc(r.name) + '</td><td>' + (r.last ? fmt(r.last) : 'لم تدخل') + '</td>' +
+        MG.games.map(function (g) { var x = r.games[g.n]; return '<td>' + (x ? AR(x.best) + ' <span class="s">' + stars(x.stars) + '</span>' : '—') + '</td>'; }).join('') +
+        '<td>' + AR(r.plays) + '</td></tr>';
+    });
+    h += '</tbody></table></div><h2 style="font-size:20px;margin:18px 0 6px">آخر النشاط</h2><ul class="log">' +
+      DATA.log.slice(-30).reverse().map(function (r) { return '<li>' + fmt(r.ts) + ' — <b>' + esc(r.name) + '</b> ' + (r.ev === 'دخول' ? 'دخلت الموقع' : 'أنهت الفصل ' + AR(r.game) + ' : ' + AR(r.score) + ' نقطة (' + AR(r.correct) + ' من ' + AR(r.total) + ')') + '</li>'; }).join('') + '</ul>';
+    $('#results').innerHTML = h;
+    $('#refresh').onclick = function () { reload().then(function () { toast('تم التحديث'); }); };
+    $('#csv').onclick = function () {
+      var lines = [['الاسم', 'آخر دخول'].concat(MG.games.map(function (g) { return 'فصل ' + g.n + ' أفضل نقاط'; }), ['المحاولات']).join(',')];
+      rows.forEach(function (r) {
+        lines.push([r.name, r.last ? new Date(r.last).toLocaleString('en-GB') : ''].concat(MG.games.map(function (g) { return r.games[g.n] ? r.games[g.n].best : ''; }), [r.plays]).map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','));
+      });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'نتائج الألعاب.csv'; document.body.appendChild(a); a.click(); a.remove();
+    };
+    $('#clear').onclick = function () {
+      if (!confirm('سيُمسح سجل الدخول والنتائج كله . هل أنتِ متأكدة ؟')) return;
+      if (!confirm('تأكيد أخير : مسح كل النتائج ؟')) return;
+      call('clearLog').then(function (r) { if (r && r.ok) { toast('تم المسح'); reload(); } });
+    };
+  }
+
+  /* ---------- الأسماء ---------- */
+  function drawNames() {
+    $('#names').innerHTML = '<div class="card"><p class="hint">اكتبي اسم كل طالبة في سطر مستقل (أو الصقي القائمة من ورد/إكسل) . تظهر الأسماء للطالبات بهذا الترتيب .</p>' +
+      '<textarea id="nameBox" aria-label="قائمة الأسماء">' + esc(DATA.names.join('\n')) + '</textarea>' +
+      '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" id="saveNames" type="button">حفظ الأسماء</button><span id="cnt" class="hint" style="margin:0"></span></div></div>';
+    var box = $('#nameBox'), cnt = function () { $('#cnt').textContent = 'عدد الأسماء : ' + AR(box.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).length); };
+    box.oninput = cnt; cnt();
+    $('#saveNames').onclick = function () {
+      var names = box.value.split('\n');
+      call('setNames', { names: names }).then(function (r) { if (r && r.ok) { toast('تم حفظ ' + AR(r.names.length) + ' اسم'); reload(); } else toast('لم يتم الحفظ'); }).catch(function () { toast('لم يتم الحفظ'); });
+    };
+  }
+
+  try { var p = sessionStorage.getItem('mg_pin'); if (p && MG.configured) { PIN = p; MG.post({ action: 'admin', pin: p, op: 'auth' }).then(function (r) { if (r && r.ok) show(); else PIN = ''; }).catch(function () {}); } } catch (e) { /* ignore */ }
+})();
+</script>
+</body>
+</html>
